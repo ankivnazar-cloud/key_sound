@@ -180,6 +180,78 @@ main {
     margin: 5px 0 25px;
 }
 
+.analytics-consent[hidden],
+.analytics-settings[hidden] {
+    display: none;
+}
+
+.analytics-consent {
+    position: fixed;
+    z-index: 1000;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    width: min(760px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #20242a;
+    color: var(--text);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.analytics-consent__message {
+    flex: 1;
+    min-width: 220px;
+}
+
+.analytics-consent__message p {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.analytics-consent__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.analytics-consent button,
+.analytics-settings {
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    font: 600 0.9rem/1.2 Inter, "Segoe UI", system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.analytics-consent button:first-child {
+    border-color: var(--accent);
+    background: rgba(114, 189, 244, 0.16);
+}
+
+.analytics-consent button:hover,
+.analytics-settings:hover {
+    background: var(--surface-hover);
+}
+
+.analytics-settings {
+    position: fixed;
+    z-index: 999;
+    bottom: 12px;
+    left: 12px;
+}
+
 footer {
     padding: 28px 0 36px;
     border-top: 1px solid var(--border);
@@ -198,6 +270,16 @@ footer {
 
     .search-box {
         grid-template-columns: 1fr;
+    }
+
+    .analytics-consent {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .analytics-consent__actions {
+        justify-content: flex-end;
     }
 
     .brand-grid,

@@ -30,8 +30,110 @@ const brandNames = {
     bloody: "Bloody"
 };
 
+const GOOGLE_ANALYTICS_ID = "G-N4ESKZGYGC";
+const ANALYTICS_CONSENT_KEY = "keySoundAnalyticsConsent";
+
 let activeAudio;
 let activeButton;
+
+function loadGoogleAnalytics() {
+    if (!window.gtag) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+            window.dataLayer.push(arguments);
+        };
+        window.gtag("consent", "default", { analytics_storage: "denied" });
+        window.gtag("js", new Date());
+        window.gtag("config", GOOGLE_ANALYTICS_ID, { send_page_view: false });
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`;
+        script.addEventListener("error", () => {
+            console.error("Google Analytics could not be loaded.");
+        });
+        document.head.appendChild(script);
+    }
+
+    window.gtag("consent", "update", { analytics_storage: "granted" });
+    window.gtag("event", "page_view");
+}
+
+function trackKeyboardSound(name) {
+    if (
+        localStorage.getItem(ANALYTICS_CONSENT_KEY) === "accepted" &&
+        typeof window.gtag === "function"
+    ) {
+        window.gtag("event", "keyboard_sound_play", {
+            keyboard_model: name
+        });
+    }
+}
+
+function initializeAnalyticsConsent() {
+    const banner = document.createElement("section");
+    banner.className = "analytics-consent";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-labelledby", "analytics-consent-title");
+
+    const message = document.createElement("div");
+    message.className = "analytics-consent__message";
+    const title = document.createElement("strong");
+    title.id = "analytics-consent-title";
+    title.textContent = "Help improve Keysound";
+    const description = document.createElement("p");
+    description.textContent =
+        "Allow Google Analytics to count visits and keyboard sound button clicks? Your choice is saved on this device.";
+    message.append(title, description);
+
+    const actions = document.createElement("div");
+    actions.className = "analytics-consent__actions";
+    const acceptButton = document.createElement("button");
+    acceptButton.type = "button";
+    acceptButton.textContent = "Accept analytics";
+    acceptButton.addEventListener("click", () => {
+        localStorage.setItem(ANALYTICS_CONSENT_KEY, "accepted");
+        banner.hidden = true;
+        settingsButton.hidden = false;
+        loadGoogleAnalytics();
+    });
+
+    const rejectButton = document.createElement("button");
+    rejectButton.type = "button";
+    rejectButton.textContent = "Reject";
+    rejectButton.addEventListener("click", () => {
+        localStorage.setItem(ANALYTICS_CONSENT_KEY, "rejected");
+        if (typeof window.gtag === "function") {
+            window.gtag("consent", "update", { analytics_storage: "denied" });
+        }
+        banner.hidden = true;
+        settingsButton.hidden = false;
+    });
+    actions.append(acceptButton, rejectButton);
+    banner.append(message, actions);
+
+    const settingsButton = document.createElement("button");
+    settingsButton.className = "analytics-settings";
+    settingsButton.type = "button";
+    settingsButton.textContent = "Privacy settings";
+    settingsButton.hidden = true;
+    settingsButton.addEventListener("click", () => {
+        banner.hidden = false;
+        settingsButton.hidden = true;
+    });
+
+    document.body.append(banner, settingsButton);
+
+    const consent = localStorage.getItem(ANALYTICS_CONSENT_KEY);
+    if (consent === "accepted") {
+        banner.hidden = true;
+        settingsButton.hidden = false;
+        loadGoogleAnalytics();
+    } else if (consent === "rejected") {
+        banner.hidden = true;
+        settingsButton.hidden = false;
+    }
+}
 
 function stopSound() {
     if (activeAudio) {
@@ -73,6 +175,7 @@ function playKeyboardSound(name, button) {
     activeAudio = audio;
     activeButton = button;
     button.classList.add("playing");
+    trackKeyboardSound(name);
 }
 
 function initializeModelPage() {
@@ -187,3 +290,4 @@ function initializeSearch() {
 
 initializeModelPage();
 initializeSearch();
+initializeAnalyticsConsent();
