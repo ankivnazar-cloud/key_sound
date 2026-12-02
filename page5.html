@@ -3,35 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HyperX - Keysound</title>
+    <title>EPOMAKER — Keysound</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <header>
-        <h1>HyperX</h1>
-    </header>
-    <main>
-        <a href="page1.html"><button type="button">Back to Keysound</button></a>
-        <h2>HyperX keyboards</h2>
-        <button type="button" data-sound="assets/audio/cherry-mx-blue.ogg">HyperX Alloy Origins</button>
-        <button type="button" data-sound="assets/audio/cherry-mx-red.ogg">HyperX Alloy FPS RGB</button>
-        <button type="button" data-sound="assets/audio/cherry-mx-brown.ogg">HyperX Alloy Origins Core</button>
-        <button type="button" data-sound="assets/audio/eg-oreo.ogg">HyperX Alloy 60</button>
-        <button type="button" data-sound="assets/audio/cherry-mx-black.ogg">HyperX Alloy Elite 2</button>
-        <script>
-            document.querySelectorAll("[data-sound]").forEach(function (button) {
-                var audio = new Audio(button.dataset.sound);
-                button.addEventListener("click", function () {
-                    if (audio.paused) {
-                        audio.currentTime = 0;
-                        audio.play();
-                    } else {
-                        audio.pause();
-                        audio.currentTime = 0;
-                    }
-                });
-            });
-        </script>
-    </main>
+<body data-brand="epomaker">
+    <div class="page">
+        <header class="brand-heading"><h1 data-brand-name>EPOMAKER</h1></header>
+        <main>
+            <div class="back-wrap"><a class="back-button" href="page1.html">Back to Keysound</a></div>
+            <div class="model-grid"></div>
+        </main>
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>
