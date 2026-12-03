@@ -157,17 +157,30 @@ function playKeyboardSound(name, button) {
     const lowerName = name.toLowerCase();
     let soundFile = "assets/audio/computer-keyboard.ogg";
 
-    if (/apple|magic|macbook|laptop|office|compact/.test(lowerName)) {
+    if (lowerName === "aula s98") {
+        soundFile = "assets/audio/ibm-m2.ogg";
+    } else if (/apple|magic|macbook|laptop|office|compact/.test(lowerName)) {
         soundFile = "assets/audio/laptop-keyboard.ogg";
     } else if (/th80|th66|g915|k2|k6|q1|rockfall|skyfall|icefall|aurora|razer|bloody|4tech/.test(lowerName)) {
         soundFile = "assets/audio/ibm-m2.ogg";
-    } else if (/typewriter|win60|s98|g813|mx mechanical/.test(lowerName)) {
+    } else if (/typewriter|win60|g813|mx mechanical/.test(lowerName)) {
         soundFile = "assets/audio/typewriter.ogg";
     }
 
     const audio = new Audio(soundFile);
     audio.loop = true;
     audio.volume = 0.8;
+    audio.addEventListener("error", () => {
+        if (soundFile !== "assets/audio/computer-keyboard.ogg") {
+            const fallback = new Audio("assets/audio/computer-keyboard.ogg");
+            fallback.loop = true;
+            fallback.volume = 0.8;
+            fallback.play().catch(() => {});
+            activeAudio = fallback;
+            activeButton = button;
+            button.classList.add("playing");
+        }
+    }, { once: true });
     audio.play().catch(() => {
         button.classList.remove("playing");
     });
